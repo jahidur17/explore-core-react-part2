@@ -2,6 +2,7 @@
 import './App.css';
 import Counter from './counter'
 import Batsman from './batsman';
+import Users from './users';
 
 
 
@@ -25,6 +26,8 @@ function App() {
   return (
     <>
       <h1>Vite + React</h1>
+      <Users></Users>
+
       <Batsman></Batsman>
       <Counter></Counter>
 
