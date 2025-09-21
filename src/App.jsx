@@ -1,13 +1,46 @@
-
 import './App.css';
 import Counter from './counter'
 import Batsman from './batsman';
 import Users from './users';
+import Friends from "./friends";
+import Posts from './posts';
+import Comments from './comments';
+import Todos from './todos';
+import { Suspense } from 'react';
 
 
+
+// const fetchUsers = fetch("https://jsonplaceholder.typicode.com/users")
+// .then(res => res.json())
+
+// paractice me
+// const fetchComments = fetch("https://jsonplaceholder.typicode.com/comments")
+// .then(res =>res.json())
+
+// const fetchFriends= async()=>{
+//   const res = await fetch("https://jsonplaceholder.typicode.com/users");
+//   return res.json();
+// }
+
+// const fetchPosts = async() =>{
+//   const res = await fetch("https://jsonplaceholder.typicode.com/posts")
+//   return res.json();
+// }
+
+// practice me
+
+const fetchTodos = async() => {
+  const res = await fetch("https://jsonplaceholder.typicode.com/todos");
+  return res.json();
+}
 
 function App() {
   
+  // const friendsPromise =  fetchFriends()
+  // const postsPromise = fetchPosts();
+  const todosPromise = fetchTodos();
+
+
    function handleClick(){
     alert('i am clicked.')
    }
@@ -26,7 +59,30 @@ function App() {
   return (
     <>
       <h1>Vite + React</h1>
-      <Users></Users>
+      {/* <Suspense fallback={<h4>posts are coming.....</h4>}>
+        <Posts postsPromise={postsPromise}></Posts>
+      </Suspense> */}
+       {/* // me */}
+      {/* <Suspense fallback={<h3>loading....</h3>}>
+      <Comments fetchComments={fetchComments}></Comments>
+
+      </Suspense> */}
+
+      {/* <Suspense fallback={<h3>loading...</h3>}>
+        <Users fetchUsers={fetchUsers}></Users>
+      </Suspense> */}
+
+      {/* <Suspense fallback={<h3>friends are coming for treat..</h3>}>
+      <Friends friendsPromise={friendsPromise}></Friends>
+
+      </Suspense>
+       */}
+
+       {/* me */}
+       <Suspense fallback={<h3>todo loading....</h3>}>
+       <Todos todosPromise={todosPromise}></Todos>
+
+       </Suspense>
 
       <Batsman></Batsman>
       <Counter></Counter>
